@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Personalização de Rotinas</title>
+  <link rel="stylesheet" href="/base/syncro.css">
+  <script src="/base/syncro.js"></script>
+  <style>
+    .colunas { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
+    .lateral { display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow: auto; }
+    .rotina { cursor: default; gap: 4px 12px; padding: 8px 10px; flex-wrap: wrap; }
+    .rotina img { width: 28px; height: 28px; flex: none; object-fit: contain; }
+    .rotina .textos { min-width: 0; flex: 1; }
+    .rotina .nome { font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rotina .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rotina .acoes { display: flex; gap: 0; flex-basis: 100%; padding-left: 32px; margin-left: -8px; }
+    .rotina .acoes .botao { height: 26px; padding: 0 7px; font-size: 12px; }
+    .rotina.foco { box-shadow: inset 0 0 0 2px var(--foco); }
+    .rotina input[type="text"] { height: 30px; }
+    .novo-icone { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    .novo-icone img { width: 32px; height: 32px; object-fit: contain; }
+    .info { font-size: 12.5px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
+    .info b { color: var(--ink); font-weight: 600; }
+    .opcao { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; }
+    .linha-botoes { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <main class="conteudo">
+    <div>
+      <div class="sobretitulo">Syncro</div>
+      <div class="titulo">Personalização de Rotinas</div>
+      <div class="meta">Rotinas Dynamo suas, na aba Personalização do Revit. Só você vê; o padrão da equipe não muda.</div>
+    </div>
+
+    <div class="alerta" id="alerta" hidden></div>
+
+    <div class="colunas">
+      <section class="cartao cresce">
+        <h2 class="topico">Minhas rotinas<span class="cont" id="contProprias"></span></h2>
+        <div class="rolagem"><div class="lista" id="proprias"></div></div>
+        <div class="meta" style="margin-top:10px">No Revit, Ctrl+clique num botão da aba Personalização também troca o ícone, renomeia ou remove.</div>
+      </section>
+
+      <div class="lateral">
+        <section class="cartao">
+          <h2 class="topico">Adicionar rotina</h2>
+          <div id="semArquivo">
+            <div class="meta">Escolha o arquivo .dyn. Ele continua onde está: o botão só aponta para ele.</div>
+            <div class="linha-botoes"><button class="botao primario" id="btnEscolher">Escolher .dyn</button></div>
+          </div>
+          <div id="comArquivo" hidden>
+            <label class="campo">Nome do botão<input type="text" id="nome" maxlength="60"></label>
+            <div class="meta" id="arquivo" style="margin-top:6px;overflow-wrap:anywhere"></div>
+            <div class="novo-icone">
+              <img id="iconeNovo" alt="">
+              <button class="botao fantasma" id="btnIconeNovo">Escolher ícone</button>
+              <button class="botao fantasma" id="btnIconePadraoNovo" hidden>Usar o padrão</button>
+            </div>
+            <div class="info" id="infoDyn"></div>
+            <div class="alerta" id="alertaDyn" style="margin-top:10px" hidden></div>
+            <div class="linha-botoes">
+              <button class="botao primario" id="btnAdicionar">Adicionar à aba Personalização</button>
+              <button class="botao fantasma" id="btnOutro">Outro arquivo</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="cartao">
+          <h2 class="topico">Abas</h2>
+          <div class="info" id="infoAbas" style="margin-top:0"></div>
+          <label class="opcao" style="margin-top:10px"><input type="checkbox" id="optSyBim"> Mostrar a aba Sy-BIM</label>
+          <div class="meta" id="notaSyBim" style="margin-top:6px"></div>
+        </section>
+
+        <section class="cartao">
+          <h2 class="topico">Atalhos de teclado</h2>
+          <div class="meta">Os atalhos ficam na tela do próprio Revit. Procure pelo nome do botão. Nas rotinas da Personalização, não use Ctrl no atalho: Ctrl+clique abre a edição da rotina.</div>
+          <div class="linha-botoes"><button class="botao" id="btnAtalhos">Definir atalhos</button></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="personalizacao-rotinas.js"></script>
+</body>
+</html>

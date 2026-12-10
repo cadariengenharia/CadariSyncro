@@ -1,0 +1,13 @@
+# Fim de linha normalizado; os .bat precisam de CRLF
+* text=auto
+*.bat text eol=crlf
+*.png binary
+*.ico binary
+*.jpg binary
+*.xlsx binary
+*.db binary
+*.svg text
+*.xaml text eol=crlf
+*.cs text eol=crlf
+*.csproj text eol=crlf
+*.sln text eol=crlf

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Ferramenta de quem publica (TI/desenvolvimento): publica versões, gera a lista cifrada da equipe e volta versão. Não vai para as máquinas. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Syncro.Publicador</AssemblyName>
+    <RootNamespace>Syncro.Publicador</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Syncro.Nucleo\Syncro.Nucleo.csproj" />
+  </ItemGroup>
+
+</Project>

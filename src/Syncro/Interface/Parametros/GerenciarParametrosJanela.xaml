@@ -1,0 +1,285 @@
+<tema:JanelaSyncro x:Class="Syncro.Interface.Parametros.GerenciarParametrosJanela"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:tema="clr-namespace:Syncro.Interface.Tema"
+                   x:Name="Raiz"
+                   Title="Gerenciar parâmetros" Width="1240" Height="760" MinWidth="960" MinHeight="560">
+
+    <DockPanel Margin="20,12,20,16">
+        <TextBlock DockPanel.Dock="Bottom" x:Name="Status" Style="{DynamicResource TextoMeta}" Margin="0,10,0,0" TextTrimming="CharacterEllipsis" />
+
+        <!-- Arquivo de compartilhados (vale para todas as abas) -->
+        <Border DockPanel.Dock="Top" Style="{DynamicResource Cartao}" Padding="14,10" Margin="0,0,0,12">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="Escolher arquivo" Click="TrocarArquivo_Click" Margin="8,0,0,0" />
+                    <Button Content="Criar arquivo novo" Click="NovoArquivo_Click" Margin="8,0,0,0" />
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="Contexto" Text="PROJETO" Style="{DynamicResource TextoSecao}" Margin="0,0,0,2" />
+                    <TextBlock x:Name="ArquivoCompartilhado" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <TabControl>
+            <!-- ================= Parâmetros (projeto ou família) ================= -->
+            <TabItem Header="Parâmetros">
+                <DockPanel>
+                    <!-- Barra de ações -->
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                            <Button Content="+  Adicionar parâmetro" Style="{DynamicResource BotaoPrimario}" Click="Adicionar_Click"
+                                    ToolTip="Nova linha no topo da lista (CA_Parâmetro 00x). Nada vai para o modelo até Aplicar." />
+                            <Button x:Name="BotaoImportarExportar" Content="Importar / Exportar  ▾" Click="AbrirMenuBotao_Click" Margin="8,0,0,0">
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Importar do Excel" Tag="⭳" Click="ImportarExcel_Click" />
+                                        <MenuItem Header="Exportar para Excel" Tag="⭱" Click="ExportarExcel_Click" />
+                                        <MenuItem Header="Importar parâmetros compartilhados" Tag="⭳" Click="ImportarCompartilhados_Click" />
+                                        <MenuItem Header="Exportar parâmetros compartilhados" Tag="⭱" Click="ExportarCompartilhados_Click" />
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                            <Button x:Name="BotaoLote" Content="Ações em lote  ▾" Click="AbrirMenuBotao_Click" Margin="8,0,0,0"
+                                    ToolTip="Vale para os parâmetros marcados (ou, sem marcados, para as linhas selecionadas)">
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Duplicar parâmetros" Tag="⧉" Click="DuplicarLote_Click" />
+                                        <MenuItem Header="Apagar parâmetros" Tag="✕" Click="ApagarLote_Click" />
+                                        <MenuItem Header="Descartar alterações" Tag="↺" Click="DescartarLote_Click" />
+                                        <MenuItem x:Name="MenuCategorias" Header="Definir categorias" Tag="▦" Click="CategoriasLote_Click" />
+                                        <MenuItem x:Name="MenuTornarCompartilhado" Header="Tornar compartilhado" Tag="⇄" Click="TornarCompartilhado_Click" />
+                                        <MenuItem x:Name="MenuTornarDaFamilia" Header="Tornar da família" Tag="⇄" Click="TornarDaFamilia_Click" />
+                                        <MenuItem x:Name="MenuFamiliasProjeto" Header="Aplicar em famílias do projeto" Tag="▤" Click="AplicarFamiliasProjeto_Click" />
+                                        <MenuItem x:Name="MenuArquivosRfa" Header="Aplicar em arquivos .rfa" Tag="▤" Click="AplicarArquivos_Click" />
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                            <CheckBox x:Name="MostrarExistentes" Content="Mostrar parâmetros existentes" IsChecked="True" VerticalAlignment="Center"
+                                      Margin="14,0,0,0" Click="Filtro_Mudou" />
+                        </StackPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Content="↻" Width="36" Click="Recarregar_Click" Margin="8,0,8,0" ToolTip="Ler os parâmetros do modelo de novo (descarta o que não foi aplicado)" />
+                            <TextBox x:Name="Busca" Tag="Procurar" Width="240" TextChanged="Busca_TextChanged" />
+                        </StackPanel>
+                        <Border />
+                    </DockPanel>
+
+                    <!-- Rodapé -->
+                    <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Content="Descartar tudo" Click="DescartarTudo_Click" Margin="0,0,8,0" ToolTip="Volta a grade ao que está no modelo" />
+                            <Button x:Name="BotaoAplicar" Content="Aplicar" Style="{DynamicResource BotaoPrimario}" Click="Aplicar_Click" MinWidth="110"
+                                    ToolTip="Grava no modelo: cria, altera e apaga. Ctrl+Z no Revit desfaz tudo de uma vez." />
+                        </StackPanel>
+                        <TextBlock x:Name="Contagem" Style="{DynamicResource TextoMeta}" VerticalAlignment="Center" />
+                    </DockPanel>
+
+                    <DataGrid x:Name="GradeParametros" RowHeight="34" SelectionUnit="FullRow" SelectionMode="Extended" CanUserSortColumns="True"
+                              PreviewMouseRightButtonDown="Grade_PreviewMouseRightButtonDown" PreviewKeyDown="Grade_PreviewKeyDown">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Estado}" Value="Novo">
+                                        <Setter Property="Background" Value="{DynamicResource LinhaNova}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Estado}" Value="Modificado">
+                                        <Setter Property="Background" Value="{DynamicResource LinhaAlterada}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Estado}" Value="Apagar">
+                                        <Setter Property="Background" Value="{DynamicResource LinhaApagar}" />
+                                        <Setter Property="Opacity" Value="0.75" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Duplicar parâmetros" Tag="⧉" Click="DuplicarSelecionados_Click" />
+                                <MenuItem Header="Apagar parâmetros" Tag="✕" Click="ApagarSelecionados_Click" />
+                                <MenuItem Header="Descartar alterações" Tag="↺" Click="DescartarSelecionados_Click" />
+                            </ContextMenu>
+                        </DataGrid.ContextMenu>
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="48" MinWidth="48" CanUserResize="False" CanUserSort="False">
+                                <DataGridTemplateColumn.Header>
+                                    <CheckBox x:Name="MarcarTodos" Click="MarcarTodos_Click" ToolTip="Marcar ou desmarcar os visíveis" Margin="0" />
+                                </DataGridTemplateColumn.Header>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding Marcado, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" Margin="0" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="NOME DO PARÂMETRO" Width="2*" MinWidth="180" SortMemberPath="Nome">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox Text="{Binding Nome, UpdateSourceTrigger=LostFocus}" IsReadOnly="{Binding PodeEditarNome, Converter={x:Static tema:InverterConversor.Instancia}}"
+                                                 BorderThickness="0" Background="Transparent" Padding="0" ToolTip="{Binding Situacao}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn x:Name="ColunaOrigem" Width="170" SortMemberPath="OrigemTexto">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ComboBox ItemsSource="{Binding OpcoesOrigem}" SelectedItem="{Binding OrigemTexto, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding PodeEditarDefinicao}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn x:Name="ColunaDisciplina" Width="140" SortMemberPath="Disciplina">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ComboBox ItemsSource="{Binding OpcoesDisciplina}" SelectedItem="{Binding Disciplina, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding PodeEditarDefinicao}" MaxDropDownHeight="360" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn x:Name="ColunaTipo" Width="150" SortMemberPath="TipoDado">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ComboBox ItemsSource="{Binding OpcoesTipo}" SelectedItem="{Binding TipoDado, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding PodeEditarDefinicao}" MaxDropDownHeight="360" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn x:Name="ColunaGrupo" Width="170" SortMemberPath="Grupo">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ComboBox ItemsSource="{Binding Grupos, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding Grupo, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding PodeEditarVinculo}" MaxDropDownHeight="360" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn x:Name="ColunaVinculo" Width="120" SortMemberPath="VinculoTexto">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ComboBox ItemsSource="{Binding Vinculos, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding VinculoTexto, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding PodeEditarVinculo}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn x:Name="ColunaValor" Header="VALOR" Width="*" MinWidth="110" SortMemberPath="Valor">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox Text="{Binding Valor, UpdateSourceTrigger=LostFocus}" IsReadOnly="{Binding PodeEditarValor, Converter={x:Static tema:InverterConversor.Instancia}}"
+                                                 BorderThickness="0" Background="Transparent" Padding="0"
+                                                 ToolTip="Valor no tipo atual. Ao aplicar, é gravado em todos os tipos da família." />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn x:Name="ColunaFormula" Header="FÓRMULA" Width="1.3*" MinWidth="130" SortMemberPath="Formula">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <DockPanel>
+                                            <TextBlock Text="=" DockPanel.Dock="Left" Margin="0,0,4,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" />
+                                            <TextBox Text="{Binding Formula, UpdateSourceTrigger=LostFocus}" IsReadOnly="{Binding PodeEditarFormula, Converter={x:Static tema:InverterConversor.Instancia}}"
+                                                     BorderThickness="0" Background="Transparent" Padding="0" />
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn x:Name="ColunaCategorias" Header="CATEGORIAS" Width="1.6*" MinWidth="160" SortMemberPath="Categorias">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <DockPanel>
+                                            <Button DockPanel.Dock="Right" Content="…" Width="28" Height="24" Padding="0" Margin="4,0,0,0" Click="EditarCategorias_Click"
+                                                    IsEnabled="{Binding PodeEditarVinculo}" ToolTip="Escolher categorias" />
+                                            <TextBlock Text="{Binding Categorias}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip="{Binding Categorias}" />
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn x:Name="ColunaVariar" Header="VARIA EM GRUPO" Width="105" SortMemberPath="VariarEntreGrupos">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding VariarEntreGrupos, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding PodeVariar}" HorizontalAlignment="Center" Margin="0"
+                                                  ToolTip="Parâmetro de instância: o valor pode variar entre instâncias do mesmo grupo de modelo" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <!-- ================= Editor do arquivo de compartilhados ================= -->
+            <TabItem Header="Editor de compartilhados">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="230" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="GRUPOS" Style="{DynamicResource TextoSecao}" />
+                        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                            <TextBox x:Name="NomeGrupoNovo" Tag="Nome do grupo novo" />
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <Button Content="Novo grupo" Click="NovoGrupo_Click" Margin="0,0,6,0" />
+                                <Button Content="Excluir grupo" Click="ExcluirGrupo_Click" ToolTip="Só exclui grupos sem parâmetros" />
+                            </StackPanel>
+                            <TextBlock Style="{DynamicResource TextoMeta}" Margin="0,6,0,0" Text="Clique duas vezes no nome para renomear o grupo." />
+                        </StackPanel>
+                        <DataGrid x:Name="GradeGruposEditor" HeadersVisibility="None" SelectionMode="Single" SelectionChanged="GrupoEditor_Changed" CellEditEnding="GrupoEditor_Editado">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Binding="{Binding Nome, UpdateSourceTrigger=LostFocus}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+
+                    <DockPanel Grid.Column="2">
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <CheckBox x:Name="SoGrupoSelecionado" Content="Só o grupo selecionado" VerticalAlignment="Center" Margin="12,0,12,0"
+                                          Checked="FiltroEditor_Changed" Unchecked="FiltroEditor_Changed" />
+                                <Button Content="Recarregar" Click="RecarregarEditor_Click" Margin="0,0,6,0" ToolTip="Lê o arquivo de novo e descarta o que não foi salvo" />
+                                <Button Content="Salvar arquivo" Style="{DynamicResource BotaoPrimario}" Click="SalvarEditor_Click" />
+                            </StackPanel>
+                            <TextBox x:Name="FiltroEditor" Tag="Buscar parâmetro" TextChanged="FiltroEditor_Changed" />
+                        </DockPanel>
+                        <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <ComboBox x:Name="GrupoDestino" DisplayMemberPath="Nome" Width="180" />
+                                <Button Content="Mover marcados" Click="MoverParaGrupo_Click" Margin="6,0,0,0" />
+                                <Button Content="Novo GUID nos marcados" Click="NovoGuid_Click" Margin="6,0,0,0"
+                                        ToolTip="Vira outro parâmetro para o Revit: projetos e famílias que usam o GUID antigo não reconhecem mais" />
+                                <Button Content="Excluir marcados" Click="ExcluirDoArquivo_Click" Margin="6,0,0,0" Foreground="{DynamicResource DangerText}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <TextBlock DockPanel.Dock="Bottom" Style="{DynamicResource TextoMeta}" Margin="0,8,0,0"
+                                   Text="Nada muda até Salvar arquivo (uma cópia .bak do arquivo é guardada). Mudar o nome ou o GUID de um parâmetro já usado em projetos e famílias faz o Revit tratá-lo como outro parâmetro." />
+                        <DataGrid x:Name="GradeEditor">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Width="40" CanUserResize="False">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding Marcado, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" Margin="0" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="NOME" Binding="{Binding Nome, UpdateSourceTrigger=LostFocus}" Width="1.6*" />
+                                <DataGridTextColumn Header="GRUPO" Binding="{Binding GrupoNome}" IsReadOnly="True" Width="*" />
+                                <DataGridTextColumn Header="TIPO" Binding="{Binding TipoDado}" IsReadOnly="True" Width="*" />
+                                <DataGridTextColumn Header="DESCRIÇÃO" Binding="{Binding Descricao, UpdateSourceTrigger=LostFocus}" Width="1.6*" />
+                                <DataGridTemplateColumn Header="VISÍVEL" Width="65">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate><CheckBox IsChecked="{Binding Visivel, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" Margin="0" /></DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="EDITÁVEL" Width="70">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate><CheckBox IsChecked="{Binding Editavel, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" Margin="0" /></DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="OCULTAR VAZIO" Width="95">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate><CheckBox IsChecked="{Binding OcultarSemValor, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" Margin="0" /></DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="GUID" Binding="{Binding Guid}" IsReadOnly="True" Width="1.2*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</tema:JanelaSyncro>

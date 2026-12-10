@@ -1,0 +1,345 @@
+/*
+  Base visual das janelas HTML do Syncro, conforme o guia de identidade visual da Cadari
+  (caminho A da seção 17.0): paleta oficial (2.1), tema escuro (2.5), botões (13.3), campos (13.4), listas de seleção (13.8).
+  Os três temas usam os mesmos valores de src/Syncro/Interface/Tema/Paleta.cs (janelas WPF): mudou aqui, mude lá.
+  O tema vem em <html data-tema="Claro|Escuro|Azul"> (Branco, Preto e Azul para quem usa).
+*/
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root, [data-tema="Claro"] {
+  --canvas: #F1F2F2;
+  --surface: #FFFFFF;
+  --campo: #F1F2F2;
+  --ink: #10475C;
+  --muted: #17546C;
+  --detalhe: #595959;
+  --linha: #C9CED2;
+  --linha-suave: #E4E8EA;
+  --primario: #10475C;
+  --primario-hover: #17546C;
+  --no-primario: #FFFFFF;
+  --desabilitado: #17546C;
+  --no-desabilitado: #F1F2F2;
+  --destaque: #10475C;
+  --selecao: #DCE5E9;
+  --mudou: #EEE9E0;
+  --foco: #BCA985;
+  --seta-fundo: #DCE5E9;
+  --seta-cor: #10475C;
+  --erro: #B3261E;
+  --erro-fundo: #FBEAEA;
+  --ok: #2E7D32;
+  --aviso-fundo: #FFF2CC;
+  --aviso-texto: #5C4A00;
+  --sombra: 0 1px 2px rgba(16, 71, 92, .06);
+  --dourado: #BCA985;
+  --dourado-2: #AA9978;
+}
+
+[data-tema="Escuro"] {
+  --canvas: #060D11;
+  --surface: #0B161C;
+  --campo: #101F27;
+  --ink: #E8ECED;
+  --muted: #9FB1B8;
+  --detalhe: #9FB1B8;
+  --linha: #1C2F39;
+  --linha-suave: #13232B;
+  --primario: #BCA985;
+  --primario-hover: #AA9978;
+  --no-primario: #060D11;
+  --desabilitado: #2A4350;
+  --no-desabilitado: #9FB1B8;
+  --destaque: #BCA985;
+  --selecao: #2A261D;
+  --mudou: #2A261D;
+  --foco: #BCA985;
+  --seta-fundo: #BCA985;
+  --seta-cor: #060D11;
+  --erro: #FF6961;
+  --erro-fundo: #3A1416;
+  --ok: #7DC383;
+  --aviso-fundo: #2A261D;
+  --aviso-texto: #D9C7A0;
+  --sombra: none;
+}
+
+[data-tema="Azul"] {
+  --canvas: #10475C;
+  --surface: #17546C;
+  --campo: #10475C;
+  --ink: #FFFFFF;
+  --muted: #DCE5E9;
+  --detalhe: #DCE5E9;
+  --linha: #2A6680;
+  --linha-suave: #1F5A72;
+  --primario: #BCA985;
+  --primario-hover: #AA9978;
+  --no-primario: #10475C;
+  --desabilitado: #2A6680;
+  --no-desabilitado: #DCE5E9;
+  --destaque: #BCA985;
+  --selecao: #2A6680;
+  --mudou: #2A6680;
+  --foco: #BCA985;
+  --seta-fundo: #BCA985;
+  --seta-cor: #10475C;
+  --erro: #FFB4AE;
+  --erro-fundo: #5A2A2E;
+  --ok: #7DC383;
+  --aviso-fundo: #0E3F52;
+  --aviso-texto: #F2CF5B;
+  --sombra: none;
+}
+
+/* ------------------------------------------------------------------ base */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font: 400 13px/1.45 "Inter", "Univers LT Std", "Univers", "Franklin Gothic Book", "Segoe UI", Arial, sans-serif;
+  font-feature-settings: "tnum";
+  background: var(--canvas);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .2s ease-out, color .2s ease-out;
+}
+i, em { font-style: normal; } /* nada em itálico (manual, seção 1) */
+b, strong { font-weight: 700; }
+[hidden] { display: none !important; }
+::selection { background: var(--dourado); color: #10475C; }
+
+main.conteudo {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 22px;
+}
+
+/* ------------------------------------------------------------------ cartões e títulos */
+
+.cartao {
+  background: var(--surface);
+  border: 1px solid var(--linha-suave);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: var(--sombra);
+}
+.cartao.cresce { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* Título de seção: só texto, sem o check e a faixa da listra para tópicos (visual mais limpo, pedido em 2026-12-09). */
+.topico {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  margin-bottom: 10px;
+  white-space: nowrap;
+  flex: none;
+}
+.topico .cont { font-weight: 400; text-transform: none; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+
+.sobretitulo { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.titulo { font-size: 18px; font-weight: 700; color: var(--ink); }
+.meta { font-size: 12px; color: var(--muted); }
+
+/* ------------------------------------------------------------------ campos */
+
+label.campo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); min-width: 0; }
+
+select, input[type="text"], input[type="search"] {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--campo);
+  color: var(--ink);
+  font: 500 13px "Inter", "Segoe UI", Arial, sans-serif;
+  outline: none;
+  transition: border-color .2s ease-out;
+}
+select { appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer; text-overflow: ellipsis; }
+select:focus, input:focus { border-color: var(--foco); }
+select:disabled, input:disabled { opacity: .55; cursor: default; }
+select option { background: var(--surface); color: var(--ink); }
+
+/* Seta da lista: quadrado na cor do tema à direita (seção 13.8) */
+.seletor { position: relative; }
+.seletor::after {
+  content: "";
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 28px;
+  border-radius: 0 6px 6px 0;
+  background: var(--seta-fundo);
+  pointer-events: none;
+}
+.seletor::before {
+  content: "";
+  position: absolute;
+  right: 11px; top: 50%;
+  width: 6px; height: 6px;
+  margin-top: -5px;
+  border-right: 2px solid var(--seta-cor);
+  border-bottom: 2px solid var(--seta-cor);
+  transform: rotate(45deg);
+  pointer-events: none;
+  z-index: 1;
+}
+.seletor:has(select:disabled)::after, .seletor:has(select:disabled)::before { opacity: .55; }
+
+input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primario); cursor: pointer; flex: none; }
+
+/* ------------------------------------------------------------------ botões (seção 13.3) */
+
+.botao {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1px solid var(--primario);
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 13px "Inter", "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .2s ease-out, color .2s ease-out, border-color .2s ease-out;
+}
+.botao:hover { background: var(--campo); }
+.botao.primario { background: var(--primario); color: var(--no-primario); border-color: var(--primario); }
+.botao.primario:hover { background: var(--primario-hover); border-color: var(--primario-hover); }
+.botao.fantasma { border-color: transparent; background: transparent; color: var(--destaque); padding: 0 10px; height: 30px; font-weight: 600; }
+.botao.fantasma:hover { background: var(--campo); }
+.botao:disabled, .botao.primario:disabled {
+  background: var(--desabilitado);
+  border-color: var(--desabilitado);
+  color: var(--no-desabilitado);
+  opacity: .7;
+  cursor: default;
+}
+.botao.fantasma:disabled { background: transparent; border-color: transparent; color: var(--muted); opacity: .45; }
+.botao:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
+
+/* ------------------------------------------------------------------ tabela e lista */
+
+.rolagem { flex: 1; min-height: 0; overflow: auto; border-radius: 8px; background: var(--campo); }
+
+table.tabela { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.tabela th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--campo);
+  color: var(--muted);
+  font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--primario);
+}
+table.tabela td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--linha-suave);
+  background: var(--surface);
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+table.tabela td.nome { font-weight: 600; white-space: nowrap; }
+table.tabela td.apagado { color: var(--detalhe); }
+table.tabela tr.mudou td.novo { background: var(--mudou); font-weight: 600; }
+
+.lista { display: flex; flex-direction: column; gap: 3px; padding: 6px; }
+.item {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: var(--surface);
+  cursor: pointer;
+  user-select: none;
+}
+.item:hover { box-shadow: inset 0 0 0 1px var(--linha); }
+.item.desligado { opacity: .55; }
+.item .lado { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.item .tipo { font-family: Consolas, "Cascadia Mono", monospace; font-size: 11px; color: var(--muted); }
+
+.etiqueta {
+  display: inline-flex; align-items: center;
+  height: 20px; padding: 0 8px;
+  border-radius: 10px;
+  font-size: 11px; font-weight: 600;
+  background: var(--selecao); color: var(--ink);
+  white-space: nowrap;
+}
+.etiqueta.ok { color: var(--ok); }
+.etiqueta.erro { color: var(--erro); background: var(--erro-fundo); }
+
+.situacao.ok { color: var(--ok); font-weight: 600; }
+.situacao.erro { color: var(--erro); font-weight: 600; }
+
+.vazio { color: var(--muted); font-size: 13px; padding: 14px 12px; }
+
+/* Ficha de valores (chave em cima, valor embaixo) */
+.ficha { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--linha-suave); }
+.ficha > div { display: flex; flex-direction: column; gap: 1px; min-width: 70px; }
+.ficha .chave { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ficha .valor { font-size: 14px; font-weight: 700; color: var(--ink); }
+
+/* ------------------------------------------------------------------ alertas, barra de ações, rodapé */
+
+.alerta {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+  font-weight: 600;
+  border-left: 4px solid var(--dourado);
+}
+.alerta.erro { background: var(--erro-fundo); color: var(--erro); border-left-color: var(--erro); }
+.alerta .botao { margin-left: auto; }
+
+.barra-acoes {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 22px;
+  background: var(--surface);
+  border-top: 1px solid var(--linha-suave);
+}
+.barra-acoes .meta { margin-right: auto; }
+
+/* Aviso temporário (toast) */
+.toast {
+  position: fixed; left: 50%; bottom: 84px;
+  transform: translateX(-50%);
+  max-width: 80%;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #10475C; color: #FFFFFF;
+  font-size: 13px; font-weight: 600;
+  white-space: pre-line;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  border-left: 4px solid var(--dourado);
+  z-index: 10;
+}
+.toast.erro { background: #7A1F1A; border-left-color: #FF6961; }
+[data-tema="Escuro"] .toast { background: #14303B; }
+
+/* Carregando */
+/* Só o símbolo girando, sem texto (pedido em 2026-12-10): o texto fica no HTML para leitores de tela. */
+.carregando { display: flex; align-items: center; justify-content: center; font-size: 0; color: transparent; padding: 14px 12px; }
+.carregando::before {
+  content: ""; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--linha); border-top-color: var(--dourado);
+  animation: girar .8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .carregando::before { animation: none; } }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--linha); border-radius: 5px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }

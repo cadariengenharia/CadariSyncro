@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Editar rotina</title>
+  <link rel="stylesheet" href="/base/syncro.css">
+  <script src="/base/syncro.js"></script>
+  <style>
+    .topo { display: flex; align-items: center; gap: 14px; }
+    .topo img { width: 40px; height: 40px; object-fit: contain; flex: none; }
+    .topo .textos { min-width: 0; }
+    .topo .meta { overflow-wrap: anywhere; }
+    .linha { display: flex; gap: 8px; flex-wrap: wrap; }
+    .rodape { display: flex; gap: 8px; margin-top: auto; }
+    .rodape .direita { margin-left: auto; }
+    .botao.fantasma.perigo { color: var(--erro); }
+  </style>
+</head>
+<body>
+  <main class="conteudo">
+    <div class="topo">
+      <img id="icone" alt="">
+      <div class="textos">
+        <div class="sobretitulo">Rotina da Personalização</div>
+        <div class="meta" id="arquivo"></div>
+      </div>
+    </div>
+
+    <div class="alerta" id="alerta" hidden></div>
+
+    <label class="campo">Nome do botão<input type="text" id="nome" maxlength="60"></label>
+    <div class="linha">
+      <button class="botao" id="btnIcone">Trocar ícone</button>
+      <button class="botao fantasma" id="btnPadrao">Ícone padrão</button>
+      <button class="botao fantasma" id="btnAtalho">Definir atalho</button>
+    </div>
+
+    <div class="rodape">
+      <button class="botao fantasma perigo" id="btnRemover">Remover da aba</button>
+      <button class="botao primario direita" id="btnSalvar">Salvar nome</button>
+    </div>
+  </main>
+
+  <script src="editar-rotina.js"></script>
+</body>
+</html>

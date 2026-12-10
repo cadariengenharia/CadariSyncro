@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Manifesto do Revit. Fica em %AppData%\Autodesk\Revit\Addins\<versão>\; as DLLs ficam na subpasta Syncro\. -->
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Syncro</Name>
+    <Assembly>Syncro\Syncro.dll</Assembly>
+    <FullClassName>Syncro.App</FullClassName>
+    <AddInId>1abb4192-ee1e-4793-9412-13f98cddcadc</AddInId>
+    <VendorId>Cadari</VendorId>
+    <VendorDescription>Cadari Engenharia</VendorDescription>
+  </AddIn>
+</RevitAddIns>

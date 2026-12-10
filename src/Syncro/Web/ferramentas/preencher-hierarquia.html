@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Preencher hierarquia</title>
+  <link rel="stylesheet" href="/base/syncro.css">
+  <script src="/base/syncro.js"></script>
+  <style>
+    .cabecalho { display: flex; align-items: flex-end; gap: 16px; }
+    .cabecalho .familia { min-width: 0; }
+    .cabecalho .titulo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cabecalho .planilha { margin-left: auto; display: flex; align-items: center; gap: 4px; min-width: 0; }
+    .cabecalho .planilha .meta { max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .grade-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .colunas { flex: 1; min-height: 260px; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; }
+    .cab-lista { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; column-gap: 8px; }
+    .cab-lista .botoes { margin: 2px 0 8px auto; }
+    .cab-lista .botoes { display: flex; gap: 2px; }
+    .par { margin-top: 10px; }
+    .alternado { display: flex; flex-direction: column; gap: 2px; }
+    #valores td:nth-child(2) { width: 26%; }
+    #valores td:nth-child(4) { width: 18%; }
+    .alternado .se { font-size: 11px; color: var(--muted); font-weight: 400; }
+    @media (max-width: 760px) { .grade-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .colunas { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="conteudo">
+    <div class="cabecalho">
+      <div class="familia">
+        <div class="sobretitulo">Família</div>
+        <div class="titulo" id="familia">Carregando...</div>
+        <div class="meta" id="categoria"></div>
+      </div>
+      <div class="planilha">
+        <span class="meta" id="planilha" title=""></span>
+        <button class="botao fantasma" id="btnTrocar" title="Escolher outro arquivo da hierarquia BIM">Trocar planilha</button>
+        <button class="botao fantasma" id="btnRecarregar" title="Ler de novo a planilha e a família">Recarregar</button>
+      </div>
+    </div>
+
+    <div class="alerta" id="alerta" hidden></div>
+
+    <section class="cartao">
+      <h2 class="topico">Hierarquia</h2>
+      <div class="grade-4">
+        <label class="campo">Ordem<div class="seletor"><select id="ordem" disabled></select></div></label>
+        <label class="campo">Classificação<div class="seletor"><select id="classif" disabled></select></div></label>
+        <label class="campo">Especificação<div class="seletor"><select id="espec" disabled></select></div></label>
+        <label class="campo">Detalhe<div class="seletor"><select id="detalhe" disabled></select></div></label>
+      </div>
+      <div class="ficha" id="ficha" hidden></div>
+      <div class="alerta par" id="avisoPar" hidden></div>
+    </section>
+
+    <div class="colunas">
+      <section class="cartao cresce">
+        <h2 class="topico">Valores na família</h2>
+        <div class="rolagem">
+          <table class="tabela">
+            <thead><tr><th>Parâmetro</th><th>Inst./Tipo</th><th>Atual</th><th>Novo</th><th>Situação</th></tr></thead>
+            <tbody id="valores"></tbody>
+          </table>
+          <div class="vazio" id="valoresVazio">Escolha a hierarquia para ver o que será gravado.</div>
+        </div>
+      </section>
+
+      <section class="cartao cresce">
+        <div class="cab-lista">
+          <h2 class="topico">Parâmetros<span class="cont" id="contParam"></span></h2>
+          <div class="botoes">
+            <button class="botao fantasma" id="btnTodos" disabled>Todos</button>
+            <button class="botao fantasma" id="btnNenhum" disabled>Nenhum</button>
+          </div>
+        </div>
+        <div class="rolagem"><div class="lista" id="parametros"><div class="vazio">Os parâmetros da especificação aparecem aqui.</div></div></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="barra-acoes">
+    <span class="meta" id="status"></span>
+    <button class="botao primario" id="btnPreencher" disabled title="Cria os parâmetros que faltam e grava as fórmulas (Ctrl+Enter)">Preencher família</button>
+  </div>
+
+  <script src="preencher-hierarquia.js"></script>
+</body>
+</html>

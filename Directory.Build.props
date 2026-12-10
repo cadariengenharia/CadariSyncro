@@ -1,0 +1,15 @@
+<Project>
+  <!--
+    bin/ e obj/ ficam no disco local, não ao lado do código.
+    Motivo: no drive de rede (Z:) o MSBuild não consegue reescrever arquivos de controle em obj/
+    (permissão da pasta compartilhada) e a compilação falha. Local também é bem mais rápido.
+    Saída: %LOCALAPPDATA%\CadariSyncro\build\bin\<Projeto>\<Configuração>\<alvo>\
+  -->
+  <PropertyGroup>
+    <SyncroPastaBuild>$(LOCALAPPDATA)\CadariSyncro\build\</SyncroPastaBuild>
+    <BaseIntermediateOutputPath>$(SyncroPastaBuild)obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(SyncroPastaBuild)bin\$(MSBuildProjectName)\</BaseOutputPath>
+    <!-- bin/ e obj/ antigos ao lado do código (se existirem) não entram na compilação -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin\**;obj\**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

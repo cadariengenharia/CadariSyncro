@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Editar valores</title>
+  <link rel="stylesheet" href="/base/syncro.css">
+  <script src="/base/syncro.js"></script>
+  <style>
+    main.conteudo { flex-direction: row; align-items: stretch; }
+    .principal .topico { margin-bottom: 10px; }
+    .lateral { width: 330px; flex: none; overflow: auto; display: flex; flex-direction: column; gap: 14px; padding-right: 2px; }
+    .lateral .cartao { display: flex; flex-direction: column; gap: 10px; }
+    .escopo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .escopo .botao { padding: 0 6px; }
+    .categorias { height: 170px; flex: none; }
+    .marcar { display: flex; align-items: center; gap: 8px; font-size: 12.5px; cursor: pointer; user-select: none; }
+    .linha-filtro { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px; }
+    .com-botao { display: flex; gap: 8px; }
+    .com-botao input { flex: 1; min-width: 0; }
+    .alternativas { display: flex; flex-direction: column; gap: 8px; }
+    .numerar { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 6px; }
+    .principal { flex: 1; min-width: 0; }
+    #grade td:nth-child(1) { width: 80px; white-space: nowrap; }
+    #grade td:nth-child(4) { width: 56px; text-align: right; }
+    #grade td.novo { padding: 1px 6px; }
+    #grade td.novo input { height: 28px; background: transparent; font-weight: inherit; }
+    #grade td.novo input:focus { background: var(--campo); }
+    #grade td.atual { color: var(--detalhe); }
+  </style>
+</head>
+<body>
+  <main class="conteudo">
+    <div class="lateral">
+      <section class="cartao">
+        <h2 class="topico">Onde</h2>
+        <div class="escopo" id="escopo">
+          <button class="botao" data-escopo="Selecao" title="Elementos selecionados no Revit">Seleção</button>
+          <button class="botao" data-escopo="VistaAtiva" title="Elementos visíveis na vista ativa">Vista ativa</button>
+          <button class="botao" data-escopo="Projeto" title="Elementos de modelo do projeto inteiro">Projeto</button>
+        </div>
+      </section>
+
+      <section class="cartao">
+        <h2 class="topico">Categorias</h2>
+        <div class="rolagem categorias"><div class="lista" id="categorias"><div class="carregando">Lendo elementos...</div></div></div>
+        <label class="marcar"><input type="checkbox" id="incluirTipo"> Mostrar parâmetros de tipo</label>
+      </section>
+
+      <section class="cartao">
+        <h2 class="topico">Parâmetro</h2>
+        <div class="seletor"><select id="parametro" disabled></select></div>
+      </section>
+
+      <section class="cartao">
+        <h2 class="topico">Filtrar pelo valor atual</h2>
+        <div class="linha-filtro">
+          <div class="seletor"><select id="filtroModo"></select></div>
+          <input type="text" id="filtroTexto" placeholder="Texto procurado">
+        </div>
+        <label class="marcar"><input type="checkbox" id="filtroMaiusculas"> Diferenciar maiúsculas</label>
+        <div class="meta" id="resumoFiltro"></div>
+      </section>
+
+      <section class="cartao">
+        <h2 class="topico">O que fazer</h2>
+        <div class="seletor"><select id="operacao"></select></div>
+
+        <label class="campo" id="painelTexto"><span id="rotuloTexto">Valor</span>
+          <div class="com-botao">
+            <input type="text" id="texto">
+            <button class="botao" id="btnMontar" title="Monta o valor com outros parâmetros do elemento e separadores">Montar</button>
+          </div>
+        </label>
+        <div class="alternativas" id="painelSubstituir">
+          <label class="campo">Substituir por<input type="text" id="substituto"></label>
+          <label class="marcar"><input type="checkbox" id="maiusculas"> Diferenciar maiúsculas</label>
+        </div>
+        <div class="numerar" id="painelNumerar">
+          <label class="campo">Prefixo<input type="text" id="numPrefixo"></label>
+          <label class="campo">Início<input type="text" id="numInicio" value="1"></label>
+          <label class="campo">Passo<input type="text" id="numPasso" value="1"></label>
+          <label class="campo">Dígitos<input type="text" id="numDigitos" value="2"></label>
+        </div>
+        <div class="meta" id="dica">Em Definir valor, Prefixo e Sufixo dá para usar outros parâmetros do elemento entre chaves, por exemplo {Nível} - {Marca}.</div>
+      </section>
+    </div>
+
+    <section class="cartao cresce principal">
+      <h2 class="topico">Elementos<span class="cont" id="contLinhas"></span></h2>
+      <div class="alerta erro" id="falhas" hidden></div>
+      <div class="rolagem">
+        <table class="tabela">
+          <thead><tr><th>Id</th><th>Categoria</th><th>Família e tipo</th><th>Qtd.</th><th>Valor atual</th><th>Novo valor</th></tr></thead>
+          <tbody id="grade"></tbody>
+        </table>
+        <div class="vazio" id="gradeVazia">Marque as categorias e escolha o parâmetro.</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="barra-acoes">
+    <span class="meta" id="status"></span>
+    <button class="botao" id="btnSelecionar" title="Seleciona no Revit os elementos da lista (os que passaram no filtro). A janela continua aberta.">Selecionar no Revit</button>
+    <button class="botao" id="btnFechar">Fechar</button>
+    <button class="botao primario" id="btnAplicar" title="Grava os novos valores no modelo (Ctrl+Enter)">Aplicar no modelo</button>
+  </div>
+
+  <script src="editar-valores.js"></script>
+</body>
+</html>

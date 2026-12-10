@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Adicionar Lookup Table</title>
+  <link rel="stylesheet" href="/base/syncro.css">
+  <script src="/base/syncro.js"></script>
+  <style>
+    .cabecalho { display: flex; align-items: flex-end; gap: 16px; }
+    .cabecalho .familia { min-width: 0; }
+    .cabecalho .titulo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cabecalho .arquivo { margin-left: auto; display: flex; align-items: center; gap: 4px; min-width: 0; }
+    .cabecalho .arquivo .meta { max-width: 340px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .inicio { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+    .inicio .titulo { font-size: 16px; }
+    .inicio .meta { max-width: 520px; }
+    .colunas { flex: 1; min-height: 280px; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 14px; }
+    .cab-lista { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; column-gap: 8px; }
+    .cab-lista .botoes { display: flex; gap: 2px; margin: -4px 0 6px auto; }
+    .opcao { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink); cursor: pointer; margin-bottom: 8px; }
+    .formula { font-family: Consolas, "Cascadia Mono", monospace; font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+    .tabela-formulas { table-layout: fixed; }
+    .tabela-formulas col.c-marca { width: 34px; }
+    .tabela-formulas col.c-nome { width: 27%; }
+    .tabela-formulas col.c-tipo { width: 15%; }
+    .tabela-formulas col.c-situacao { width: 19%; }
+    .tabela-formulas td.nome { overflow: hidden; text-overflow: ellipsis; }
+    #colunas td:nth-child(3) { color: var(--muted); font-size: 12px; }
+    tr.desligada td { opacity: .5; }
+    .alimentacao .formula { margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: var(--campo); max-height: 90px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <main class="conteudo">
+    <div class="cabecalho">
+      <div class="familia">
+        <div class="sobretitulo">Família</div>
+        <div class="titulo" id="familia">Carregando...</div>
+        <div class="meta" id="categoria"></div>
+      </div>
+      <div class="arquivo" id="barraArquivo" hidden>
+        <span class="meta" id="arquivo"></span>
+        <button class="botao fantasma" id="btnTrocar" title="Escolher outro CSV">Trocar CSV</button>
+        <button class="botao fantasma" id="btnRecarregar" title="Ler de novo o CSV e a família">Recarregar</button>
+      </div>
+    </div>
+
+    <div class="alerta" id="alerta" hidden></div>
+
+    <section class="cartao inicio" id="inicio" hidden>
+      <div class="titulo">Escolha o CSV da tabela de pesquisa</div>
+      <div class="meta">Primeira coluna com o nome do tipo; as outras com os parâmetros no formato Nome##tipo##unidade. A segunda coluna é a chave da busca (ex.: CA_Tipo).</div>
+      <button class="botao primario" id="btnEscolher">Escolher CSV</button>
+    </section>
+
+    <section class="cartao" id="resumoTabela" hidden>
+      <h2 class="topico">Tabela</h2>
+      <div class="ficha" id="ficha" style="margin-top:0;padding-top:0;border-top:0"></div>
+      <div class="alerta" id="avisoTabela" style="margin-top:12px" hidden></div>
+    </section>
+
+    <div class="colunas" id="corpo" hidden>
+      <section class="cartao cresce">
+        <div class="cab-lista">
+          <h2 class="topico">Fórmulas<span class="cont" id="contFormulas"></span></h2>
+          <div class="botoes">
+            <button class="botao fantasma" id="btnTodas">Todas</button>
+            <button class="botao fantasma" id="btnNenhuma">Nenhuma</button>
+          </div>
+        </div>
+        <div class="rolagem">
+          <table class="tabela tabela-formulas">
+            <colgroup><col class="c-marca"><col class="c-nome"><col class="c-tipo"><col><col class="c-situacao"></colgroup>
+            <thead><tr><th></th><th>Parâmetro</th><th>Tipo</th><th>Fórmula</th><th>Situação</th></tr></thead>
+            <tbody id="colunas"></tbody>
+          </table>
+        </div>
+        <div class="alimentacao" id="alimentacao" hidden style="margin-top:12px"></div>
+      </section>
+
+      <section class="cartao cresce">
+        <h2 class="topico">Tipos<span class="cont" id="contTipos"></span></h2>
+        <label class="opcao"><input type="checkbox" id="optTipos" checked> Criar os tipos que faltam</label>
+        <label class="opcao"><input type="checkbox" id="optChave" checked> <span id="rotuloChave">Gravar a chave em cada tipo</span></label>
+        <div class="rolagem"><div class="lista" id="tipos"></div></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="barra-acoes">
+    <span class="meta" id="status"></span>
+    <button class="botao primario" id="btnAplicar" disabled title="Importa a tabela, cria os tipos e grava as fórmulas (Ctrl+Enter)">Adicionar à família</button>
+  </div>
+
+  <script src="tabela-pesquisa.js"></script>
+</body>
+</html>
